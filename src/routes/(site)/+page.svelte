@@ -66,7 +66,7 @@
         </div>
     </section>
     <aside class="max-lg:hidden">
-        {#await getLevels( { page: 1, featured: true, sortCode: 0, mod: "", amount: 5, options: { requestKey: null } } ) then featuredLevels}
+        {#await getLevels({ page: 1, featured: true, sortCode: 0, mod: "", amount: 5, options: { requestKey: null } }) then featuredLevels}
             <Carousel height={450} width={800} levels={featuredLevels} autoPlay details />
         {/await}
     </aside>

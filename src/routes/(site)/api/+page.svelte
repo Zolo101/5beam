@@ -30,7 +30,8 @@
 {#snippet auth()}
     <p>
         To authenticate, include your <APIReference type={"TOKEN"} reference={"5beam_auth"} />
-        in the "Authorization" header of your request. Example: "Authorization: Bearer (TOKEN HERE)".
+        in the "Authorization" header of your request. Example: "Authorization: Bearer (TOKEN
+        HERE)".
     </p>
 {/snippet}
 
@@ -99,7 +100,8 @@
             The stars update has completely overhauled the 5beam API works, so there is a chance
             that some of the endpoints here are missing information or are outdated. If you're
             trying to do something and the documentation here isn't clear, PLEASE don't persevere,
-            contact me on <APIReference type={"DISCORD"} reference={["zelo101"]} /> or alternatively my
+            contact me on <APIReference type={"DISCORD"} reference={["zelo101"]} /> or alternatively
+            my
             <APIReference type={"ZELO.DEV"} reference={["/qa"]} /> page so I can fix it ASAP.
         </p>
     </APIEndpoint>
@@ -128,8 +130,8 @@
         </p>
         <br />
         <p>
-            Contact <APIReference type={"DISCORD"} reference={["zelo101"]} /> if you'd like to have your
-            5b mod supported!
+            Contact <APIReference type={"DISCORD"} reference={["zelo101"]} /> if you'd like to have
+            your 5b mod supported!
         </p>
     </APIEndpoint>
     <!--    <div class="ratelimit-container">-->
@@ -213,7 +215,8 @@
     >
         <!--["data", "Include the level data (the actual level)", ParamType.BOOLEAN, false],-->
         <p>
-            Returns a list of <APIReference type={"STRUCT"} reference={"Level"} /> created by the user.
+            Returns a list of <APIReference type={"STRUCT"} reference={"Level"} /> created by the
+            user.
         </p>
         {@render type()}
         {@render sort()}
@@ -228,8 +231,8 @@
     >
         <!--["data", "Include the level data (the actual level)", ParamType.BOOLEAN, false],-->
         <p>
-            Returns the full list of <APIReference type={"STRUCT"} reference={"Level"} /> starred by the
-            user.
+            Returns the full list of <APIReference type={"STRUCT"} reference={"Level"} /> starred by
+            the user.
         </p>
         {@render type()}
     </APIEndpoint>
@@ -250,7 +253,8 @@
     >
         <!--["data", "Include the level data (the actual level)", ParamType.BOOLEAN, false],-->
         <p>
-            Returns a page of <APIReference type={"STRUCT"} reference={"Level"} /> starred by the user.
+            Returns a page of <APIReference type={"STRUCT"} reference={"Level"} /> starred by the
+            user.
         </p>
         {@render type()}
         {@render sort()}
@@ -358,8 +362,8 @@
     >
         <!--["data", "Include the level data (the actual level)", ParamType.BOOLEAN, false],-->
         <p>
-            Returns a list of <APIReference type={"STRUCT"} reference={"Level"} /> who's title contains
-            the search text. Levelpacks are not supported in search yet.
+            Returns a list of <APIReference type={"STRUCT"} reference={"Level"} /> who's title
+            contains the search text. Levelpacks are not supported in search yet.
         </p>
         {@render type()}
         {@render sort()}

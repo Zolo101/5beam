@@ -1,0 +1,9 @@
+{
+    "$schema": "https://raw.githubusercontent.com/oxc-project/oxc/main/npm/oxfmt/configuration_schema.json",
+    "tabWidth": 4,
+    "printWidth": 100,
+    "trailingComma": "none",
+    "sortPackageJson": false,
+    "sortTailwindcss": { "stylesheet": "./src/app.css" },
+    "ignorePatterns": ["pnpm-lock.yaml", "static/"]
+}

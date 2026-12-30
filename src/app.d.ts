@@ -10,7 +10,7 @@ import type { PrivateBaseUserV2 } from "#lib/types.ts";
 import type Pocketbase from "pocketbase";
 
 declare global {
-    declare namespace App {
+    namespace App {
         interface Locals {
             user?: PrivateBaseUserV2;
             pb: Pocketbase;
