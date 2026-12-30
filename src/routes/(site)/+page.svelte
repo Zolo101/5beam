@@ -1,17 +1,17 @@
 <script lang="ts">
-    import LevelComponent from "$lib/components/browse/LevelComponent.svelte";
-    import LevelpackComponent from "$lib/components/browse/LevelpackComponent.svelte";
-    import Button from "$lib/components/Button.svelte";
-    import Pagination from "$lib/components/Pagination.svelte";
+    import LevelComponent from "#lib/components/browse/LevelComponent.svelte";
+    import LevelpackComponent from "#lib/components/browse/LevelpackComponent.svelte";
+    import Button from "#lib/components/Button.svelte";
+    import Pagination from "#lib/components/Pagination.svelte";
     import type { PageData } from "./$types";
-    import UserComponent from "$lib/components/UserComponent.svelte";
-    import { getLevelThumbnailURL } from "$lib/misc";
-    import Plays from "$lib/assets/icons/Plays.svg?component";
+    import UserComponent from "#lib/components/UserComponent.svelte";
+    import { getLevelThumbnailURL } from "#lib/misc.ts";
+    import Plays from "#lib/assets/icons/Plays.svg?component";
 
-    import Difficulty from "$lib/components/Difficulty.svelte";
-    import BigButton from "$lib/components/BigButton.svelte";
-    import Carousel from "$lib/components/Carousel.svelte";
-    import { getDaily, getLevelpacks, getLevels, getTrendingLevels } from "$lib/get.remote";
+    import Difficulty from "#lib/components/Difficulty.svelte";
+    import BigButton from "#lib/components/BigButton.svelte";
+    import Carousel from "#lib/components/Carousel.svelte";
+    import { getDaily, getLevelpacks, getLevels, getTrendingLevels } from "#lib/get.remote.ts";
 
     let { data }: { data: PageData } = $props();
     // const { nominatedLevels, nominatedLevelpacks, meanieTweezie } = data;
@@ -143,8 +143,9 @@
     <a
         href="/random"
         class="text-center text-xl text-yellow-100 hover:cursor-pointer hover:underline"
-        >Click here for random levels!</a
     >
+        Click here for random levels!
+    </a>
 </section>
 
 <h2>Trending Levels</h2>

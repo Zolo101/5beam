@@ -1,5 +1,5 @@
-import { OK } from "$lib/server/misc";
-import { getDaily } from "$lib/get.remote";
+import { OK } from "#lib/server/misc.ts";
+import { getDaily } from "#lib/get.remote.ts";
 import type { RequestHandler } from "./$types";
 
 export const GET: RequestHandler = async () => {

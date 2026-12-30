@@ -1,5 +1,12 @@
-import type { Level, LevelChange, Levelpack, LevelpackDifficultyChange, Report } from "$lib/types";
-import { generateDiff, getLevelThumbnailURL } from "$lib/misc";
+import type {
+    ExpandedLevelpack,
+    Level,
+    LevelChange,
+    Levelpack,
+    LevelpackDifficultyChange,
+    Report
+} from "#lib/types.ts";
+import { generateDiff, getLevelThumbnailURL } from "#lib/misc.ts";
 
 type WebhookObject = {
     username?: string;
@@ -45,7 +52,7 @@ const WebhookChannel = {
 };
 
 // 058. etc ruins the link because of markdown, so replace the dot with a similar unicode character
-function getMarkdownLevelURL(level: Level | Levelpack) {
+function getMarkdownLevelURL(level: Level | ExpandedLevelpack) {
     // TODO: Hardcoded... also WTF
     const type = "levels" in level ? "levelpack" : "level";
     return `[${level.title.replace(".", "ꓸ")}](<https://5beam.zelo.dev/${type}/${level.id}>)`;
@@ -110,7 +117,7 @@ export const ChangeDifficultyWebhook = new Webhook(
 
 export const ChangeTitleWebhook = new Webhook(
     "PublicLog",
-    (newTitle: string, item: Level | Levelpack) => {
+    (newTitle: string, item: Level | ExpandedLevelpack) => {
         return {
             content: `**${getMarkdownLevelURL(item)} has changed title:** \`\`\`diff\n${generateDiff(item.title, newTitle)}\`\`\``
         };
@@ -119,7 +126,7 @@ export const ChangeTitleWebhook = new Webhook(
 
 export const ChangeDescriptionWebhook = new Webhook(
     "PublicLog",
-    (newDescription: string, item: Level | Levelpack) => {
+    (newDescription: string, item: Level | ExpandedLevelpack) => {
         return {
             content: `**${getMarkdownLevelURL(item)} has changed description:** \`\`\`diff\n${generateDiff(item.description, newDescription)}\`\`\``
         };
@@ -134,7 +141,7 @@ export const ChangeLevelWebhook = new Webhook("PublicLog", (_, level: Level) => 
 
 export const ChangeLevelpackWebhook = new Webhook(
     "PublicLog",
-    (levelChanges: LevelChange[], levelpack: Levelpack) => {
+    (levelChanges: LevelChange[], levelpack: ExpandedLevelpack) => {
         const added = levelChanges.filter((change) => change.action === "create");
         const removed = levelChanges.filter((change) => change.action === "delete");
         const updated = levelChanges.filter((change) => change.action === "update");
@@ -164,7 +171,7 @@ export const ChangeLevelpackWebhook = new Webhook(
 
 export const ChangeLevelpackDifficultyWebhook = new Webhook(
     "PublicLog",
-    (levelChanges: LevelpackDifficultyChange[], levelpack: Levelpack) => {
+    (levelChanges: LevelpackDifficultyChange[], levelpack: ExpandedLevelpack) => {
         const lines = levelChanges.map(
             ({ title, oldD, newD }) =>
                 `- **${title}**: ${difficultyEmoji[oldD]} **→** ${difficultyEmoji[newD]}`

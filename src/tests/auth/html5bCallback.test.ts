@@ -1,6 +1,41 @@
 import { describe, expect, it, vi } from "vitest";
-import { redirectURL_html5b } from "$lib/misc";
+import { redirectURL_html5b } from "#lib/misc.ts";
+import { actions } from "../../routes/(auth)/login/+page.server";
 import { GET } from "../../routes/(auth)/login/callback/html5b/+server";
+
+it("redirects HTML5b logins to Discord and remembers the selected game", async () => {
+    const url = new URL("https://5beam.zelo.dev/login");
+    url.searchParams.set("redirectURI", redirectURL_html5b);
+    url.searchParams.set("client", "tylerosc");
+    const set = vi.fn();
+    const listAuthMethods = async () => ({
+        oauth2: {
+            providers: [
+                {
+                    name: "discord",
+                    authURL: "https://discord.com/oauth2/authorize?redirect_uri=",
+                    codeVerifier: "test-verifier"
+                }
+            ]
+        }
+    });
+    const event = {
+        url,
+        request: new Request(url, { method: "POST" }),
+        cookies: { set },
+        locals: { pb: { collection: () => ({ listAuthMethods }) } }
+    } as unknown as Parameters<typeof actions.default>[0];
+
+    await expect(actions.default(event)).rejects.toMatchObject({
+        status: 302,
+        location: `https://discord.com/oauth2/authorize?redirect_uri=${redirectURL_html5b}`
+    });
+    expect(set).toHaveBeenCalledWith(
+        "html5b_auth_client",
+        "tylerosc",
+        expect.objectContaining({ path: "/login/callback/html5b", httpOnly: true })
+    );
+});
 
 describe("HTML5b OAuth callback", () => {
     async function callback(client?: string) {

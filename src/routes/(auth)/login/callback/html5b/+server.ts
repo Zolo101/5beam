@@ -1,8 +1,8 @@
 import { redirect, type RequestHandler } from "@sveltejs/kit";
-import { redirectURL_html5b } from "$lib/misc";
-import { createObjectSchema, parseFromUrlSearchParams } from "$lib/parse";
-import type { DiscordMeta, PocketbaseUser } from "$lib/types";
-import { html5bAuthRedirects } from "$lib/server/html5bAuth";
+import { redirectURL_html5b } from "#lib/misc.ts";
+import { createObjectSchema, parseFromUrlSearchParams } from "#lib/parse.ts";
+import type { DiscordMeta, PocketbaseUser } from "#lib/types.ts";
+import { html5bAuthRedirects } from "#lib/server/html5bAuth.ts";
 
 const schema = createObjectSchema("code");
 export const GET: RequestHandler = async ({ cookies, locals, url }) => {

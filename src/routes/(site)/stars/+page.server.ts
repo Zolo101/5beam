@@ -1,4 +1,4 @@
-import { getUserAllStarredItems } from "$lib/get.remote";
+import { getUserAllStarredItems } from "#lib/get.remote.ts";
 import { error } from "@sveltejs/kit";
 import type { PageServerLoad } from "./$types";
 

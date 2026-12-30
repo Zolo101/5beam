@@ -10,6 +10,7 @@
         newWindow?: boolean;
         onclick?: () => void;
         type?: "button" | "submit" | "reset";
+        formaction?: string;
     }
 
     let {

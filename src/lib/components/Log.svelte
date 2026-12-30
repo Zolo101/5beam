@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { ValidateLog } from "$lib/client/FileValidator";
+    import type { ValidateLog } from "#lib/client/FileValidator.ts";
 
     interface Props {
         log: ValidateLog;

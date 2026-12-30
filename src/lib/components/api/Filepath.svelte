@@ -9,14 +9,14 @@
     const slash = $derived(oppositeSlash ? "\\" : "/");
 </script>
 
-<div class="filepath">
+<span class="filepath">
     {#each directory as folder, i}
         {#if i > 0}
             <span class="h-9 px-2 text-3xl font-bold text-white mix-blend-overlay">{slash}</span>
         {/if}
         <span class="filepath-folder text-neutral-100">{folder}</span>
     {/each}
-</div>
+</span>
 
 <style>
     .filepath {

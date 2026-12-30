@@ -1,7 +1,7 @@
 <script lang="ts">
-    import type { Level } from "$lib/types";
+    import type { Level } from "#lib/types.ts";
     import { fly } from "svelte/transition";
-    import { getLevelThumbnailURL } from "$lib/misc";
+    import { getLevelThumbnailURL } from "#lib/misc.ts";
     import UserComponent from "./UserComponent.svelte";
 
     type Props = {
@@ -40,8 +40,9 @@
     {#if showIndex}
         <span
             class="absolute top-5 right-5 z-10 rounded-lg bg-black/80 p-2 text-center text-2xl font-bold text-white"
-            >{currentIndex + 1} / {maxIndex}</span
         >
+            {currentIndex + 1} / {maxIndex}
+        </span>
     {/if}
     {#key id}
         <a
@@ -70,8 +71,10 @@
                     <a
                         href={`/level/${id}`}
                         class:featured
-                        class="bottom-0 text-center text-4xl font-bold">{title}</a
+                        class="bottom-0 text-center text-4xl font-bold"
                     >
+                        {title}
+                    </a>
                     <UserComponent prefix="by" {creator} />
                 </div>
             </div>

@@ -1,7 +1,7 @@
 import type { RequestHandler } from "@sveltejs/kit";
-import { MY_BAD, BAD, OK } from "$lib/server/misc";
-import { createObjectSchema, parseFromUrlSearchParams } from "$lib/parse";
-import { adminPb } from "$lib/server/adminPocketbase";
+import { MY_BAD, BAD, OK } from "#lib/server/misc.ts";
+import { createObjectSchema, parseFromUrlSearchParams } from "#lib/parse.ts";
+import { adminPb } from "#lib/server/adminPocketbase.ts";
 
 async function addPlay(type: number, id: string) {
     const collection = type === 0 ? "5beam_levels" : "5beam_levelpacks";

@@ -2,7 +2,7 @@
     interface Props {
         title?: string;
         heads?: string[];
-        content: [string, ...any][];
+        content: (string | number | boolean | undefined)[][];
         dynamicWidth?: boolean;
     }
 

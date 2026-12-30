@@ -1,5 +1,5 @@
 <script lang="ts">
-    import Flag from "$lib/assets/icons/Flag.svg?component";
+    import Flag from "#lib/assets/icons/Flag.svg?component";
     import type { SVGAttributes } from "svelte/elements";
     import ReportDialog from "./ReportDialog.svelte";
 

@@ -1,10 +1,10 @@
 <script lang="ts">
-    import type { DetectedLevel } from "$lib/client/FileValidator";
-    import { backgrounds, to5bLevelFormat } from "$lib/misc";
-    import Table from "$lib/components/layout/Table.svelte";
+    import type { DetectedLevel } from "#lib/client/FileValidator.ts";
+    import { backgrounds, to5bLevelFormat } from "#lib/misc.ts";
+    import Table from "#lib/components/layout/Table.svelte";
     import Log from "./Log.svelte";
-    import { generateThumbnailFull } from "$lib/talk/create";
-    import type LevelpackManipulator from "$lib/client/LevelpackManipulator.svelte";
+    import { generateThumbnailFull } from "#lib/talk/create.ts";
+    import type LevelpackManipulator from "#lib/client/LevelpackManipulator.svelte.ts";
 
     interface Props {
         level: DetectedLevel | null;
@@ -15,18 +15,19 @@
 
     let { level, index, manipulator }: Props = $props();
     let tableSprites = $derived(
-        level?.sprites.map((s) => Object.values(s).filter((v) => v !== undefined))
+        level?.sprites.map((s) => Object.values(s).filter((v) => v !== undefined)) ?? []
     );
 
-    let tableDialogues = $derived(level?.dialogues.map((d) => Object.values(d)));
+    let tableDialogues = $derived(level?.dialogues.map((d) => Object.values(d)) ?? []);
 
     // TODO: This is a duplicate of the ValidatedLevel.svelte function
     const getBackground = (background: number) =>
         backgrounds[`/src/lib/assets/backgrounds/${background}.png`].default;
 
     const thumbnail = $derived.by(async () => {
-        const response = await generateThumbnailFull(level?.raw);
-        return await response.blob();
+        if (!level) return;
+        const response = await generateThumbnailFull(level.raw);
+        return URL.createObjectURL(await response.blob());
     });
 </script>
 
@@ -47,7 +48,7 @@
                 <span class="font-bold">{level.name}</span>
             </div>
             <img
-                src={URL.createObjectURL(await thumbnail)}
+                src={await thumbnail}
                 alt="Level Thumbnail"
                 class="max-h-200 w-100 rounded-md object-contain"
             />
@@ -61,13 +62,13 @@
                 </div>
                 <div>
                     {#if level.levelType === "L"}
-                        <span class="code bg-green-500/50! text-green-300 outline-green-500/80!"
-                            >L</span
-                        >
+                        <span class="code bg-green-500/50! text-green-300 outline-green-500/80!">
+                            L
+                        </span>
                     {:else}
-                        <span class="code bg-purple-500/50! text-purple-300 outline-purple-500/80!"
-                            >H</span
-                        >
+                        <span class="code bg-purple-500/50! text-purple-300 outline-purple-500/80!">
+                            H
+                        </span>
                     {/if}
                 </div>
             </div>

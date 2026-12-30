@@ -1,6 +1,6 @@
 // import languageEncoding from "detect-file-encoding-and-language";
-// import { readBlobInANSI } from "$lib/misc";
-import { primitives } from "$lib/parse";
+// import { readBlobInANSI } from "#lib/misc.ts";
+import { primitives } from "#lib/parse.ts";
 import { z } from "zod";
 
 export type ValidateLog = z.infer<typeof validateLogSchema>;

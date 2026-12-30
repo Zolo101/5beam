@@ -1,17 +1,17 @@
 <script lang="ts">
-    import LevelComponent from "$lib/components/browse/LevelComponent.svelte";
-    import Pagination from "$lib/components/Pagination.svelte";
-    import LevelpackComponent from "$lib/components/browse/LevelpackComponent.svelte";
+    import LevelComponent from "#lib/components/browse/LevelComponent.svelte";
+    import Pagination from "#lib/components/Pagination.svelte";
+    import LevelpackComponent from "#lib/components/browse/LevelpackComponent.svelte";
     import type { PageData } from "./$types";
-    import { formatDate_Day } from "$lib/misc";
-    import Report from "$lib/components/Report.svelte";
+    import { formatDate_Day } from "#lib/misc.ts";
+    import Report from "#lib/components/Report.svelte";
     import {
         getUserLevelpacks,
         getUserLevelpackStars,
         getUserLevels,
         getUserLevelStars
-    } from "$lib/get.remote";
-    import Toggle from "$lib/components/Toggle.svelte";
+    } from "#lib/get.remote.ts";
+    import Toggle from "#lib/components/Toggle.svelte";
 
     interface Props {
         data: PageData;
@@ -22,36 +22,16 @@
 
     let pageType = $state("Levels");
     let starPageType = $state("Levels");
-    let query = $derived.by(() => {
-        switch (pageType) {
-            case "Levels":
-                return getUserLevels;
-            case "Levelpacks":
-                return getUserLevelpacks;
-            case "Stars":
-                switch (starPageType) {
-                    case "Levels":
-                        return getUserLevelStars;
-                    case "Levelpacks":
-                        return getUserLevelpackStars;
-                }
+    const showLevelpacks = $derived(
+        (pageType === "Stars" ? starPageType : pageType) === "Levelpacks"
+    );
+    const query = $derived.by(() => {
+        if (pageType === "Stars") {
+            return showLevelpacks ? getUserLevelpackStars : getUserLevelStars;
         }
+        return showLevelpacks ? getUserLevelpacks : getUserLevels;
     });
-    let PageComponent = $derived.by(() => {
-        switch (pageType) {
-            case "Levels":
-                return LevelComponent;
-            case "Levelpacks":
-                return LevelpackComponent;
-            case "Stars":
-                switch (starPageType) {
-                    case "Levels":
-                        return LevelComponent;
-                    case "Levelpacks":
-                        return LevelpackComponent;
-                }
-        }
-    });
+    const PageComponent = $derived(showLevelpacks ? LevelpackComponent : LevelComponent);
 </script>
 
 <svelte:head>

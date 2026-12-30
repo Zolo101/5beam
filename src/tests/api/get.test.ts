@@ -1,5 +1,5 @@
-import { apiURL } from "$lib/misc";
-import { LevelpackSchema, LevelSchema, UserSchema } from "$lib/types";
+import { apiURL } from "#lib/misc.ts";
+import { LevelpackSchema, LevelSchema, UserSchema } from "#lib/types.ts";
 import { describe, it, expect } from "vitest";
 import type z from "zod";
 

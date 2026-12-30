@@ -1,5 +1,5 @@
 import Pocketbase from "pocketbase";
-import { clean } from "$lib/server/get";
+import { clean } from "#lib/server/get.ts";
 import {
     type Character,
     type Daily,
@@ -7,7 +7,7 @@ import {
     type Levelpack,
     type LevelpackStarred,
     type LevelStarred,
-    type PrivateBaseUserV2,
+    type User,
     type WeeklyChallenge
 } from "./types";
 
@@ -17,7 +17,7 @@ import {
 export const clientPb = new Pocketbase("https://cdn.zelo.dev");
 
 /** @deprecated We should be using the API instead */
-export const usersV2 = clientPb.collection<PrivateBaseUserV2["record"]>("5beam_users_public");
+export const usersV2 = clientPb.collection<User>("5beam_users_public");
 /** @deprecated We should be using the API instead */
 export const levels = clientPb.collection<Level>("5beam_levels");
 /** @deprecated We should be using the API instead */
@@ -43,7 +43,4 @@ export const weeklies = clientPb.collection<WeeklyChallenge>("5beam_weekly_chall
 // Not a good feature, it just causes issues with multiple requests being made in the same collection
 // clientPb.autoCancellation(false);
 
-// TODO: This does ruin the types, but I believe you can change the types from the pocketbase client
-clientPb.afterSend = (_, data) => {
-    return clean(data);
-};
+clientPb.afterSend = (_, data) => clean(data);

@@ -1,7 +1,7 @@
 import { diffLines } from "diff";
-import { dev } from "$app/environment";
-import placeholderImage from "$lib/assets/backgrounds/0.png";
-import type { PrivateBaseUserV2 } from "$lib/types";
+import { dev } from "$app/env";
+import placeholderImage from "#lib/assets/backgrounds/0.png";
+import type { PrivateBaseUserV2 } from "#lib/types.ts";
 import type { Sprite } from "./client/FileValidator";
 
 export const difficultyMap = new Map<number, string>([
@@ -28,16 +28,16 @@ export const difficultyColorMap = new Map<number, string>([
 
 type Glob = Record<string, { default: string }>;
 
-export const Icons: Glob = import.meta.glob("$lib/assets/icons/*.svg", {
+export const Icons: Glob = import.meta.glob("/src/lib/assets/icons/*.svg", {
     eager: true,
     query: "?raw"
 });
 
-export const Sprites: Glob = import.meta.glob("$lib/assets/sprites/*.svg", {
+export const Sprites: Glob = import.meta.glob("/src/lib/assets/sprites/*.svg", {
     eager: true,
     query: "?raw"
 });
-export const backgrounds: Glob = import.meta.glob("$lib/assets/backgrounds/*.png", {
+export const backgrounds: Glob = import.meta.glob("/src/lib/assets/backgrounds/*.png", {
     eager: true,
     query: "?url"
 });

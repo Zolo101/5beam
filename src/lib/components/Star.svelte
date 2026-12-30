@@ -1,6 +1,6 @@
 <script lang="ts">
-    import StarEnabled from "$lib/assets/icons/starEnabled.svg?component";
-    import { operateStar } from "$lib/stars.remote";
+    import StarEnabled from "#lib/assets/icons/starEnabled.svg?component";
+    import { operateStar } from "#lib/stars.remote.ts";
     import type { SVGAttributes } from "svelte/elements";
 
     let {

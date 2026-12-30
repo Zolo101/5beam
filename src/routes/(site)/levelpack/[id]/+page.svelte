@@ -1,23 +1,23 @@
 <script lang="ts">
     import type { PageData } from "./$types";
-    import UserComponent from "$lib/components/UserComponent.svelte";
-    import { formatDate_Day, getLevelThumbnailURL, safeJsonLd } from "$lib/misc";
-    import BigButton from "$lib/components/BigButton.svelte";
-    import Dialog from "$lib/components/Dialog.svelte";
-    import FiveBStyle from "$lib/components/FiveBStyle.svelte";
-    import Button from "$lib/components/Button.svelte";
+    import UserComponent from "#lib/components/UserComponent.svelte";
+    import { formatDate_Day, getLevelThumbnailURL, safeJsonLd } from "#lib/misc.ts";
+    import BigButton from "#lib/components/BigButton.svelte";
+    import Dialog from "#lib/components/Dialog.svelte";
+    import FiveBStyle from "#lib/components/FiveBStyle.svelte";
+    import Button from "#lib/components/Button.svelte";
 
-    import Carousel from "$lib/components/Carousel.svelte";
-    import Featured from "$lib/assets/icons/Featured.svg?component";
-    import LevelListComponent from "$lib/components/browse/LevelListComponent.svelte";
-    import Report from "$lib/components/Report.svelte";
-    import Star from "$lib/components/Star.svelte";
+    import Carousel from "#lib/components/Carousel.svelte";
+    import Featured from "#lib/assets/icons/Featured.svg?component";
+    import LevelListComponent from "#lib/components/browse/LevelListComponent.svelte";
+    import Report from "#lib/components/Report.svelte";
+    import Star from "#lib/components/Star.svelte";
 
-    import Levels from "$lib/assets/icons/Levels.svg?component";
-    import Plays from "$lib/assets/icons/Plays.svg?component";
-    import StarEnabled from "$lib/assets/icons/starEnabled.svg?component";
-    import { deleteLevelpack } from "$lib/delete.remote";
-    import Throphy from "$lib/components/Throphy.svelte";
+    import Levels from "#lib/assets/icons/Levels.svg?component";
+    import Plays from "#lib/assets/icons/Plays.svg?component";
+    import StarEnabled from "#lib/assets/icons/starEnabled.svg?component";
+    import { deleteLevelpack } from "#lib/delete.remote.ts";
+    import Throphy from "#lib/components/Throphy.svelte";
 
     const { data }: { data: PageData } = $props();
 
@@ -197,7 +197,7 @@
             </p>
             <p class="text-neutral-400">This action cannot be undone.</p>
             <div>
-                <input {...deleteLevelpack.fields.id.as("text")} value={id} hidden />
+                <input {...deleteLevelpack.fields.id.as("hidden", id)} />
                 <label class="text-lg">
                     <span>Also delete levels?</span>
                     <input {...deleteLevelpack.fields.cascade.as("checkbox")} />

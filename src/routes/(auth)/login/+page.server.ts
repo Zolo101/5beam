@@ -1,8 +1,8 @@
-import { dev } from "$app/environment";
+import { dev } from "$app/env";
 import { redirect, type Actions } from "@sveltejs/kit";
-import { redirectURL, redirectURL_html5b } from "$lib/misc";
-import { createObjectSchema, parseFromUrlSearchParams } from "$lib/parse";
-import { getHtml5bClient } from "$lib/server/html5bAuth";
+import { redirectURL, redirectURL_html5b } from "#lib/misc.ts";
+import { createObjectSchema, parseFromUrlSearchParams } from "#lib/parse.ts";
+import { getHtml5bClient } from "#lib/server/html5bAuth.ts";
 
 const schema = createObjectSchema("redirectURI", "client");
 export const actions = {
@@ -41,6 +41,8 @@ export const actions = {
         // redirectURI is the user given redirectURL (5beam oauth)
         // redirectURL is the default redirectURL (5beam oauth)
         // TODO: Change variable names
-        return redirect(302, authURL + (redirectURI ? redirectURI : redirectURL));
+        redirect(302, authURL + (redirectURI || redirectURL), {
+            external: [new URL(authURL).origin]
+        });
     }
 } satisfies Actions;

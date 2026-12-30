@@ -1,7 +1,7 @@
 import type { RequestHandler } from "@sveltejs/kit";
-import { OK, NOT_FOUND, BAD, MY_BAD } from "$lib/server/misc";
-import { getLevelpackById, getLevelpackByIdWithLevels } from "$lib/get.remote";
-import { createObjectSchema, parseFromUrlSearchParams } from "$lib/parse";
+import { OK, NOT_FOUND, BAD, MY_BAD } from "#lib/server/misc.ts";
+import { getLevelpackById, getLevelpackByIdWithLevels } from "#lib/get.remote.ts";
+import { createObjectSchema, parseFromUrlSearchParams } from "#lib/parse.ts";
 import { ClientResponseError } from "pocketbase";
 
 // TODO: If user is logged in, include starred as well

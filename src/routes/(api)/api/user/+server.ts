@@ -1,7 +1,7 @@
 import type { RequestHandler } from "@sveltejs/kit";
-import { getUserById } from "$lib/get.remote";
-import { MY_BAD, BAD, OK, NOT_FOUND } from "$lib/server/misc";
-import { createObjectSchema, parseFromUrlSearchParams } from "$lib/parse";
+import { getUserById } from "#lib/get.remote.ts";
+import { MY_BAD, BAD, OK, NOT_FOUND } from "#lib/server/misc.ts";
+import { createObjectSchema, parseFromUrlSearchParams } from "#lib/parse.ts";
 import { ClientResponseError } from "pocketbase";
 
 const schema = createObjectSchema("id");

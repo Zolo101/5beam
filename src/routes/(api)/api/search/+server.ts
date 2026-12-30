@@ -1,7 +1,7 @@
 import type { RequestHandler } from "@sveltejs/kit";
-import { MY_BAD, BAD, OK } from "$lib/server/misc";
-import { createObjectSchema, parseFromUrlSearchParams } from "$lib/parse";
-import { getLevelpackSearch, getLevelSearch } from "$lib/get.remote";
+import { MY_BAD, BAD, OK } from "#lib/server/misc.ts";
+import { createObjectSchema, parseFromUrlSearchParams } from "#lib/parse.ts";
+import { getLevelpackSearch, getLevelSearch } from "#lib/get.remote.ts";
 
 const schema = createObjectSchema("text", "page", "amount", "mod", "type");
 export const GET: RequestHandler = async ({ url }) => {

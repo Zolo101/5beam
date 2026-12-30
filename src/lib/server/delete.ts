@@ -1,6 +1,6 @@
 import { getRequestEvent } from "$app/server";
-import { getLevelById, getLevelpackById } from "$lib/get.remote";
-import { isAdmin } from "$lib/misc";
+import { getLevelById, getLevelpackById } from "#lib/get.remote.ts";
+import { isAdmin } from "#lib/misc.ts";
 import { DENIED, NOT_FOUND, OK, MY_BAD } from "./misc";
 import { RemoveItemWebhook } from "./webhook";
 

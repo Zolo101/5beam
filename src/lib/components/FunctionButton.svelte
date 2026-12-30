@@ -23,7 +23,15 @@
 
 <!-- TODO: Does not work, please fix! -->
 {#if page.data.admin}
-    <form use:enhance method="POST" action="/admin?/{action}">
+    <form
+        {@attach enhance(
+            () =>
+                ({ update }) =>
+                    update({ navigate: false })
+        )}
+        method="POST"
+        action="/admin?/{action}"
+    >
         {#if data}
             {#each Object.entries(data) as [key, value]}
                 <input type="hidden" name={key} {value} />

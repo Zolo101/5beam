@@ -1,12 +1,12 @@
 <script lang="ts">
-    import Validator from "$lib/components/Validator.svelte";
-    import Log from "$lib/components/Log.svelte";
+    import Validator from "#lib/components/Validator.svelte";
+    import Log from "#lib/components/Log.svelte";
     import Dropzone from "svelte-file-dropzone";
     import type { PageData } from "./$types";
-    import Button from "$lib/components/Button.svelte";
-    import LevelpackManipulator from "$lib/client/LevelpackManipulator.svelte";
-    import type { DetectedLevelMeta, ValidateResult } from "$lib/client/FileValidator";
-    import { updateLevelpackV2 } from "$lib/create.remote";
+    import Button from "#lib/components/Button.svelte";
+    import LevelpackManipulator from "#lib/client/LevelpackManipulator.svelte.ts";
+    import type { DetectedLevelMeta, ValidateResult } from "#lib/client/FileValidator.ts";
+    import { updateLevelpackV2 } from "#lib/create.remote.ts";
 
     let { data }: { data: PageData } = $props();
     let { user, thing } = $derived(data);
@@ -70,8 +70,7 @@
         manipulator.getLevelsByTag(newTag).map((l) => {
             return {
                 title: l.name,
-                // TODO: It should be l.meta.difficulty, but apparently its here?
-                difficulty: l.difficulty ?? 0,
+                difficulty: l.meta.difficulty ?? 0,
                 modded: thing.item.modded,
                 raw: l.raw
             };
@@ -116,18 +115,11 @@
         {#each updateLevelpackV2.fields.allIssues() as issue}
             <p>{issue.path} {issue.message}</p>
         {/each}
-        <input
-            {...updateLevelpackV2.fields.id.as("text")}
-            value={thing.item.id}
-            type="text"
-            name="id"
-            hidden
-            required
-        />
+        <input {...updateLevelpackV2.fields.id.as("hidden", thing.item.id)} />
         <label for="title">Title:</label>
         <input
-            {...updateLevelpackV2.fields.title.as("text")}
-            value={thing.item.title}
+            id="title"
+            {...updateLevelpackV2.fields.title.as("text", thing.item.title)}
             class="rounded-lg bg-black/30 p-2.5"
             placeholder="My improved 5b level (max 64 chars)"
             required
@@ -135,24 +127,21 @@
         <br />
         <label for="description">Description:</label>
         <textarea
-            {...updateLevelpackV2.fields.description.as("text")}
-            value={thing.item.description}
+            id="description"
+            {...updateLevelpackV2.fields.description.as("text", thing.item.description)}
             class="w-full rounded-lg bg-black/30 p-2.5"
             rows="5"
             cols="33"
-            placeholder="Level description (max 4096 chars)"
-        ></textarea>
+            placeholder="Level description (max 4096 chars)"></textarea>
         <br />
-        <!-- <label for="unlisted">Unlisted:</label> -->
-        <input
-            type="checkbox"
-            class="h-8"
-            name="unlisted"
-            hidden
-            bind:checked={thing.item.unlisted}
-        />
-        <input name="levels" value={JSON.stringify(levelsToCreate)} hidden />
-        <input name="order" value={JSON.stringify(order)} hidden />
+        {#if thing.type === "level"}
+            <input
+                {...updateLevelpackV2.fields.unlisted.as("checkbox", thing.item.unlisted)}
+                hidden
+            />
+        {/if}
+        <input {...updateLevelpackV2.fields.levels.as("hidden", JSON.stringify(levelsToCreate))} />
+        <input {...updateLevelpackV2.fields.order.as("hidden", JSON.stringify(order))} />
         <div class="mt-auto">
             <Button
                 text="Save Updates"

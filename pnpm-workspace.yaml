@@ -1,6 +1,17 @@
 allowBuilds:
     esbuild: true
     sharp: true
-    svelte-preprocess: false
 patchedDependencies:
     "@nedpals/pbf": "patches/@nedpals__pbf.patch"
+    "eslint-plugin-svelte@3.24.1": "patches/eslint-plugin-svelte.patch"
+# The ESLint plugins still use the TypeScript 6 API. Keep it local to linting
+# and make eslint-plugin-svelte resolve it from the plugin instead of the app.
+overrides:
+    "typescript-eslint>typescript@<7": "-"
+    "@typescript-eslint/parser>typescript@<7": "-"
+packageExtensions:
+    typescript-eslint: &lintTypescript
+        dependencies:
+            typescript: "npm:typescript@6.0.3"
+    "@typescript-eslint/parser": *lintTypescript
+    eslint-plugin-svelte: *lintTypescript

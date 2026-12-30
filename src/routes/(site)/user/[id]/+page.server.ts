@@ -1,7 +1,7 @@
 import { error } from "@sveltejs/kit";
 import type { PageServerLoad } from "./$types";
 import { ClientResponseError } from "pocketbase";
-import { usersV2 } from "$lib/clientPocketbase";
+import { usersV2 } from "#lib/clientPocketbase.ts";
 
 export const load: PageServerLoad = async ({ params }) => {
     try {

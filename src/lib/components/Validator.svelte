@@ -1,12 +1,12 @@
 <script lang="ts">
     import ValidatedLevel from "./ValidatedLevel.svelte";
-    import type LevelpackManipulator from "$lib/client/LevelpackManipulator.svelte";
+    import type LevelpackManipulator from "#lib/client/LevelpackManipulator.svelte.ts";
     import { type DndEvent, dndzone } from "svelte-dnd-action";
-    import { backgrounds, to5bLevelFormat } from "$lib/misc";
-    import { generateThumbnailFull } from "$lib/talk/create";
+    import { backgrounds, to5bLevelFormat } from "#lib/misc.ts";
+    import { generateThumbnailFull } from "#lib/talk/create.ts";
     import Table from "./layout/Table.svelte";
     import Log from "./Log.svelte";
-    import type { DetectedLevel } from "$lib/client/FileValidator";
+    import type { DetectedLevel } from "#lib/client/FileValidator.ts";
     import Dialog from "./Dialog.svelte";
     import { flip } from "svelte/animate";
 
@@ -28,18 +28,19 @@
     let selectedLevelIndex = $state<number | null>(null);
 
     let tableSprites = $derived(
-        selectedLevel?.sprites.map((s) => Object.values(s).filter((v) => v !== undefined))
+        selectedLevel?.sprites.map((s) => Object.values(s).filter((v) => v !== undefined)) ?? []
     );
 
-    let tableDialogues = $derived(selectedLevel?.dialogues.map((d) => Object.values(d)));
+    let tableDialogues = $derived(selectedLevel?.dialogues.map((d) => Object.values(d)) ?? []);
 
     // TODO: This is a duplicate of the ValidatedLevel.svelte function
     const getBackground = (background: number) =>
         backgrounds[`/src/lib/assets/backgrounds/${background}.png`].default;
 
     const thumbnail = $derived.by(async () => {
-        const response = await generateThumbnailFull(selectedLevel?.raw);
-        return await response.blob();
+        if (!selectedLevel) return;
+        const response = await generateThumbnailFull(selectedLevel.raw);
+        return URL.createObjectURL(await response.blob());
     });
 </script>
 
@@ -58,7 +59,7 @@
             onfinalize={handleDndFinalizePlaylist}
         >
             {#each manipulator.levelpack.levels as level, i (level.id)}
-                <button animate:flip={{ duration: 200 }} class={level.tag}>
+                <button animate:flip={{ duration: 200 }} class={level.meta.tag}>
                     <ValidatedLevel
                         {level}
                         {manipulator}
@@ -78,8 +79,10 @@
     <div class="relative">
         <button
             class="absolute top-5 right-5 z-10 cursor-pointer p-0 text-3xl font-black"
-            onclick={() => (selectedLevel = null)}>X</button
+            onclick={() => (selectedLevel = null)}
         >
+            X
+        </button>
 
         {#if selectedLevel && selectedLevelIndex !== null}
             <div
@@ -124,7 +127,7 @@
                 ></div>
                 <div class="flex flex-col items-start text-2xl">
                     <img
-                        src={URL.createObjectURL(await thumbnail)}
+                        src={await thumbnail}
                         alt="Level Thumbnail"
                         class="max-h-200 w-100 rounded-md object-contain"
                     />
@@ -140,13 +143,15 @@
                             {#if selectedLevel.levelType === "L"}
                                 <span
                                     class="code bg-green-500/50! text-green-300 outline-green-500/80!"
-                                    >L</span
                                 >
+                                    L
+                                </span>
                             {:else}
                                 <span
                                     class="code bg-purple-500/50! text-purple-300 outline-purple-500/80!"
-                                    >H</span
                                 >
+                                    H
+                                </span>
                             {/if}
                         </div>
                     </div>

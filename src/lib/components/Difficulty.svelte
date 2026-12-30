@@ -1,10 +1,10 @@
 <script lang="ts">
     // 0 to 7
-    import { difficultyColorMap, difficultyMap } from "$lib/misc";
+    import { difficultyColorMap, difficultyMap } from "#lib/misc.ts";
     import type { Picture } from "@sveltejs/enhanced-img";
 
     // Keep the original pixel grid instead of generating a half-resolution variant.
-    const difficultyImages = import.meta.glob<Picture>("$lib/assets/difficulty/*.png", {
+    const difficultyImages = import.meta.glob<Picture>("/src/lib/assets/difficulty/*.png", {
         eager: true,
         import: "default",
         query: "?w=16&format=png&lossless&enhanced"

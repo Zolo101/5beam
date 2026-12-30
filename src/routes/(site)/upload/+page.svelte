@@ -1,19 +1,19 @@
 <script lang="ts">
-    import { postCreateLevelClient, postCreateLevelpackClient } from "$lib/client/ClientSideAPI";
-    import Validator from "$lib/components/Validator.svelte";
-    import Log from "$lib/components/Log.svelte";
-    import type { Level, Levelpack } from "$lib/types";
+    import { postCreateLevelClient, postCreateLevelpackClient } from "#lib/client/ClientSideAPI.ts";
+    import Validator from "#lib/components/Validator.svelte";
+    import Log from "#lib/components/Log.svelte";
+    import type { Level, Levelpack } from "#lib/types.ts";
     import Dropzone from "svelte-file-dropzone";
     import type { PageData } from "./$types";
-    import Button from "$lib/components/Button.svelte";
+    import Button from "#lib/components/Button.svelte";
     import { enhance } from "$app/forms";
-    import LevelpackManipulator from "$lib/client/LevelpackManipulator.svelte";
-    import dummyLevelData from "$lib/assets/level.txt?raw";
-    import type { ValidateResult } from "$lib/client/FileValidator";
-    // import dummyValidLevel from "$lib/assets/validatedLevel.json";
+    import LevelpackManipulator from "#lib/client/LevelpackManipulator.svelte.ts";
+    import dummyLevelData from "#lib/assets/level.txt?raw";
+    import type { ValidateResult } from "#lib/client/FileValidator.ts";
+    // import dummyValidLevel from "#lib/assets/validatedLevel.json";
 
     // Be aware: This is only the first 28 levels
-    // import dummyLevelData from "$lib/assets/levels.txt?raw";
+    // import dummyLevelData from "#lib/assets/levels.txt?raw";
 
     let { data }: { data: PageData } = $props();
     let user = { data };
@@ -181,7 +181,7 @@
             {:else}
                 <p class="mx-5 p-10 text-center text-lg">You must Log In to upload levels.</p>
                 <div class="flex justify-end gap-2 *:grow *:rounded *:text-center">
-                    <form use:enhance method="POST" action="/login">
+                    <form {@attach enhance()} method="POST" action="/login">
                         <Button text="Log In" href="/login" bg="#5555ff" />
                     </form>
                 </div>

@@ -1,6 +1,6 @@
 import type { RequestHandler } from "@sveltejs/kit";
-import { apiURL } from "$lib/misc";
-import { adminPb } from "$lib/server/adminPocketbase";
+import { apiURL } from "#lib/misc.ts";
+import { adminPb } from "#lib/server/adminPocketbase.ts";
 
 function formatDate(date: string) {
     // format as YYYY-MM-DD

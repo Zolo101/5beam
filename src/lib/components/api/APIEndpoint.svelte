@@ -1,5 +1,5 @@
 <script lang="ts">
-    import Table from "$lib/components/layout/Table.svelte";
+    import Table from "#lib/components/layout/Table.svelte";
     import Filepath from "./Filepath.svelte";
 
     interface Props {
@@ -10,7 +10,7 @@
         game_only?: boolean;
         token_required?: boolean;
         type?: "INFO" | "GET" | "POST" | "STRUCT" | "WARNING";
-        params?: [string, string, string, unknown?][];
+        params?: [string, string, string, (string | number | boolean)?][];
         code?: string;
         open?: boolean;
         children?: import("svelte").Snippet;

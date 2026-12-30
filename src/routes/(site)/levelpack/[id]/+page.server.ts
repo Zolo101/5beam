@@ -1,14 +1,14 @@
 import { error, type Actions } from "@sveltejs/kit";
 import type { PageServerLoad } from "./$types";
 // import { actions as levelActions } from "../../level/[id]/+page.server";
-import { hasUserStarred } from "$lib/stars.remote";
-// import { getLevelpackByIdWithLevels } from "$lib/get.remote";
-import { levelpacks } from "$lib/clientPocketbase";
+import { hasUserStarred } from "#lib/stars.remote.ts";
+import type { ExpandedLevelpack } from "#lib/types.ts";
+import { levelpacks } from "#lib/clientPocketbase.ts";
 import { ClientResponseError } from "pocketbase";
 
 export const load: PageServerLoad = async ({ params, locals }) => {
     try {
-        const levelpack = await levelpacks.getOne(params.id, {
+        const levelpack = await levelpacks.getOne<ExpandedLevelpack>(params.id, {
             expand: "creator,levels,levels.creator"
         });
 

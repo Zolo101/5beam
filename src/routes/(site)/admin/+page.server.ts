@@ -1,12 +1,13 @@
-import { isAdmin } from "$lib/misc";
-import { DENIED, MY_BAD, BAD, OK } from "$lib/server/misc";
+import { isAdmin } from "#lib/misc.ts";
+import { DENIED, MY_BAD, BAD, OK } from "#lib/server/misc.ts";
 import { fail, type Actions } from "@sveltejs/kit";
-import { createObjectSchema } from "$lib/parse";
-import { NewFeaturedWebhook } from "$lib/server/webhook";
-import { adminPb } from "$lib/server/adminPocketbase";
+import { createObjectSchema } from "#lib/parse.ts";
+import { NewFeaturedWebhook } from "#lib/server/webhook.ts";
+import { adminPb } from "#lib/server/adminPocketbase.ts";
+import type { Level } from "#lib/types.ts";
 
 async function featureLevel(levelId: string) {
-    return adminPb.collection("5beam_levels").update(levelId, { featured: true });
+    return adminPb.collection<Level>("5beam_levels").update(levelId, { featured: true });
 }
 
 async function addDailyLevel(levelId: string) {

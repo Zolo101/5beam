@@ -1,7 +1,7 @@
 <script lang="ts">
-    import type { DetectedLevel } from "$lib/client/FileValidator";
-    import type LevelpackManipulator from "$lib/client/LevelpackManipulator.svelte";
-    import { backgrounds, to5bLevelFormat } from "$lib/misc";
+    import type { DetectedLevel } from "#lib/client/FileValidator.ts";
+    import type LevelpackManipulator from "#lib/client/LevelpackManipulator.svelte.ts";
+    import { backgrounds, to5bLevelFormat } from "#lib/misc.ts";
     import Difficulty from "./Difficulty.svelte";
 
     interface Props {
@@ -22,7 +22,7 @@
         backgrounds[`/src/lib/assets/backgrounds/${background}.png`].default;
 
     function changeDifficulty(difficulty: number) {
-        manipulator.editLevel(level, { difficulty });
+        manipulator.editLevel(level, { meta: { ...level.meta, difficulty } });
     }
 
     let showOptions = $state(false);
@@ -36,28 +36,33 @@
     onpointerenter={() => (showOptions = true)}
     onpointerleave={() => ((openDifficulties = false), (showOptions = false))}
 >
-    <span class="index absolute right-1 bottom-0 text-3xl font-bold text-white select-none"
-        >{to5bLevelFormat(index + 1)}</span
-    >
+    <span class="index absolute right-1 bottom-0 text-3xl font-bold text-white select-none">
+        {to5bLevelFormat(index + 1)}
+    </span>
     <span
         class="absolute flex h-full w-full items-center justify-center text-sm font-bold text-white select-none"
-        >{level.name}</span
     >
+        {level.name}
+    </span>
     <div
         class="absolute bottom-1 left-1 w-[35px]"
         onpointerenter={() => ((openDifficulties = true), (showOptions = false))}
     >
-        <Difficulty difficulty={level.difficulty} />
+        <Difficulty difficulty={level.meta.difficulty ?? 0} />
     </div>
     {#if showOptions}
         <button
             class="absolute top-2 right-2 cursor-pointer rounded bg-black px-2 text-sm font-black text-red-600"
-            onclick={() => manipulator.removeLevel(level)}>X</button
+            onclick={() => manipulator.removeLevel(level)}
         >
+            X
+        </button>
         <button
             class="absolute top-2 left-2 cursor-pointer rounded bg-black px-2 text-sm font-black text-blue-600"
-            onclick={() => callback(level, index)}>?</button
+            onclick={() => callback(level, index)}
         >
+            ?
+        </button>
     {/if}
 
     {#if openDifficulties}

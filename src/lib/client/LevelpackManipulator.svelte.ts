@@ -1,4 +1,4 @@
-import { zip } from "$lib/misc";
+import { zip } from "#lib/misc.ts";
 import {
     validateFile,
     type DetectedLevel,

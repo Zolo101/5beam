@@ -1,15 +1,15 @@
 <script lang="ts">
     import "../../app.css";
-    import Navbar from "$lib/components/layout/Navbar.svelte";
-    import Footer from "$lib/components/layout/Footer.svelte";
+    import Navbar from "#lib/components/layout/Navbar.svelte";
+    import Footer from "#lib/components/layout/Footer.svelte";
     import type { PageData } from "./$types";
     import type { Snippet } from "svelte";
     import { page } from "$app/state";
 
-    import Clouds from "$lib/assets/background_homepage/clouds.svg?component";
-    import Moon from "$lib/assets/background_homepage/moon.svg?component";
-    import Platforms from "$lib/assets/background_homepage/platforms.svg?component";
-    import Stars from "$lib/assets/background_homepage/stars.svg?component";
+    import Clouds from "#lib/assets/background_homepage/clouds.svg?component";
+    import Moon from "#lib/assets/background_homepage/moon.svg?component";
+    import Platforms from "#lib/assets/background_homepage/platforms.svg?component";
+    import Stars from "#lib/assets/background_homepage/stars.svg?component";
 
     interface Props {
         data: PageData;
@@ -55,7 +55,7 @@
 <style>
     .background {
         background: linear-gradient(in oklab, #000000 100px, #777777 80%);
-        /* background-image: url("$lib/assets/backgrounds/2.png"); */
+        /* background-image: url("#lib/assets/backgrounds/2.png"); */
         /* This is heavy on the CPU so I'm disabling */
         /* animation: hue-rotate 10s linear infinite; */
 

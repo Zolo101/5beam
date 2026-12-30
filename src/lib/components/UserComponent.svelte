@@ -1,8 +1,6 @@
 <script lang="ts">
-    import type { PocketbaseUser } from "$lib/types";
-    const { creator = $bindable(), prefix }: { creator: PocketbaseUser | null; prefix: string } =
-        $props();
-    const { id, username } = $derived(creator ?? { id: "0", username: "Guest" });
+    import type { User } from "#lib/types.ts";
+    const { creator, prefix }: { creator: User | null; prefix: string } = $props();
 </script>
 
 {#if creator}
@@ -13,11 +11,12 @@
         class="inline max-w-4 min-w-4 rounded-full"
     /> -->
     <a
-        href="/user/{id}"
+        href="/user/{creator.id}"
         target="_self"
         class="rounded-sm py-1 font-bold transition-colors hover:bg-neutral-300/50 hover:text-black"
-        >{username}</a
     >
+        {creator.username}
+    </a>
 {:else}
     <span class="font-normal">{prefix}</span>
     <span class="font-bold">Guest</span>

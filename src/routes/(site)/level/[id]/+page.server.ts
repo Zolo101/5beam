@@ -1,9 +1,9 @@
 import { error } from "@sveltejs/kit";
 import type { PageServerLoad } from "./$types";
-import { hasUserStarred } from "$lib/stars.remote";
-import { getLevelById, getRelatedLevels } from "$lib/get.remote";
+import { hasUserStarred } from "#lib/stars.remote.ts";
+import { getLevelById, getRelatedLevels } from "#lib/get.remote.ts";
 import { ClientResponseError } from "pocketbase";
-import { levels } from "$lib/clientPocketbase";
+import { levels } from "#lib/clientPocketbase.ts";
 
 export const load: PageServerLoad = async ({ params, locals }) => {
     try {

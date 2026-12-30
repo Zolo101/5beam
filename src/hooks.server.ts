@@ -1,15 +1,7 @@
-import { dev } from "$app/environment";
-import type { Handle } from "@sveltejs/kit";
+import { dev } from "$app/env";
+import { protectedDomains } from "#lib/server/origins.ts";
+import type { Handle } from "@sveltejs/kit/hooks";
 import Pocketbase from "pocketbase";
-
-// TODO: Rename "protected" -> "restricted"?
-// This is required for accessing protected routes, see the "CORS" section of https://5beam.zelo.dev/api for more info.
-const protectedDomains = [
-    "http://localhost:8080",
-    "http://127.0.0.1:8080",
-    "https://coppersalts.github.io",
-    "https://tylerosc.github.io"
-];
 
 const protectedRoutes = [
     "/api/level/star",

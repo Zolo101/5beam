@@ -1,28 +1,27 @@
 <script lang="ts">
     import type { PageData } from "./$types";
-    import UserComponent from "$lib/components/UserComponent.svelte";
-    import Button from "$lib/components/Button.svelte";
-    import Difficulty from "$lib/components/Difficulty.svelte";
-    import { clamp, formatDate_Day, getLevelThumbnailURL, safeJsonLd, snap } from "$lib/misc";
+    import UserComponent from "#lib/components/UserComponent.svelte";
+    import Button from "#lib/components/Button.svelte";
+    import Difficulty from "#lib/components/Difficulty.svelte";
+    import { clamp, formatDate_Day, getLevelThumbnailURL, safeJsonLd, snap } from "#lib/misc.ts";
 
-    import LevelComponent from "$lib/components/browse/LevelComponent.svelte";
-    import Dialog from "$lib/components/Dialog.svelte";
-    import FiveBStyle from "$lib/components/FiveBStyle.svelte";
+    import Dialog from "#lib/components/Dialog.svelte";
+    import FiveBStyle from "#lib/components/FiveBStyle.svelte";
     import Dropzone from "svelte-file-dropzone";
-    import { generateThumbnail, generateThumbnailFull } from "$lib/talk/create";
-    import LevelInfo from "$lib/components/LevelInfo.svelte";
-    import validate from "$lib/client/FileValidator";
-    import BigButton from "$lib/components/BigButton.svelte";
-    import { postModifyLevelClient } from "$lib/client/ClientSideAPI";
-    import { editThumbnail } from "$lib/thumbnail.remote";
-    import Featured from "$lib/assets/icons/Featured.svg?component";
-    import Star from "$lib/components/Star.svelte";
-    import Report from "$lib/components/Report.svelte";
+    import { generateThumbnail, generateThumbnailFull } from "#lib/talk/create.ts";
+    import LevelInfo from "#lib/components/LevelInfo.svelte";
+    import validate from "#lib/client/FileValidator.ts";
+    import BigButton from "#lib/components/BigButton.svelte";
+    import { postModifyLevelClient } from "#lib/client/ClientSideAPI.ts";
+    import { editThumbnail } from "#lib/thumbnail.remote.ts";
+    import Featured from "#lib/assets/icons/Featured.svg?component";
+    import Star from "#lib/components/Star.svelte";
+    import Report from "#lib/components/Report.svelte";
 
-    import Plays from "$lib/assets/icons/Plays.svg?component";
-    import StarEnabled from "$lib/assets/icons/starEnabled.svg?component";
-    import { deleteLevel } from "$lib/delete.remote";
-    import Throphy from "$lib/components/Throphy.svelte";
+    import Plays from "#lib/assets/icons/Plays.svg?component";
+    import StarEnabled from "#lib/assets/icons/starEnabled.svg?component";
+    import { deleteLevel } from "#lib/delete.remote.ts";
+    import Throphy from "#lib/components/Throphy.svelte";
 
     interface Props {
         data: PageData;
@@ -30,7 +29,7 @@
 
     let { data }: Props = $props();
 
-    let { level, relatedLevels, user, starred } = $derived(data);
+    let { level, user, starred } = $derived(data);
     let {
         id,
         title,
@@ -246,10 +245,10 @@
         return validate(await file.text()).levels[0];
     });
 
-    let fileThumbnail = $derived.by(async () => {
-        if (!file) return;
-        return await (await generateThumbnail(await file.text())).blob();
-    });
+    async function fileThumbnail(file: File) {
+        const response = await generateThumbnail(await file.text());
+        return response.blob();
+    }
 
     const jsonLd = $derived(
         safeJsonLd({
@@ -461,7 +460,7 @@
                 Are you sure you want to permanently delete <strong>{title}</strong>?
             </p>
             <p class="text-neutral-400">This action cannot be undone.</p>
-            <input {...deleteLevel.fields.id.as("text")} value={id} hidden />
+            <input {...deleteLevel.fields.id.as("hidden", id)} />
             <div class="w-48">
                 <Button
                     text={deleteSubmitting ? "Deleting..." : "Delete"}
@@ -563,7 +562,7 @@
                     <p class="text-center">Original</p>
                     <p class="text-center">Updated</p>
                     <img src={thumbnailUrl} width="335" height="184" alt="Level Thumbnail" />
-                    {#await fileThumbnail}
+                    {#await fileThumbnail(file)}
                         <div class="m-auto text-sm"><p>Generating...</p></div>
                     {:then thumbnail}
                         <img
@@ -586,11 +585,11 @@
     </div>
     <Dialog bind:open={showDifference}>
         <div class="grid grid-cols-2 gap-3 px-5 pt-5">
-            <LevelInfo level={validate(level.data).levels[0]} />
+            <LevelInfo level={validate(level.data).levels[0]} index={0} />
             {#await levelDataJSON}
                 <div class="m-auto text-sm"><p>Loading...</p></div>
             {:then dataJSON}
-                <LevelInfo level={dataJSON} />
+                <LevelInfo level={dataJSON ?? null} index={0} />
             {/await}
         </div>
         <div class="flex justify-center p-5 text-xl">

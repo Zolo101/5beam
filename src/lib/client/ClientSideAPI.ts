@@ -1,4 +1,4 @@
-import { apiURL, URLParamSet } from "$lib/misc";
+import { apiURL, URLParamSet } from "#lib/misc.ts";
 
 // TODO: Remove all of these (use sveltekit stuff)
 

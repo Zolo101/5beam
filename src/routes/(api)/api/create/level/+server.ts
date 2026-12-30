@@ -1,15 +1,15 @@
 import type { RequestHandler } from "@sveltejs/kit";
-import { MY_BAD, BAD, OK, DENIED } from "$lib/server/misc";
-import { type PostLevelType } from "$lib/parse";
-import { PostLevelSchema } from "$lib/parse";
-import { generateThumbnail } from "$lib/talk/create";
-import { levels } from "$lib/clientPocketbase";
-import type { Level, PrivateBaseUserV2 } from "$lib/types";
-import { NewLevelWebhook } from "$lib/server/webhook";
-import { getLevelDataHash, isLevelUniqueToUser } from "$lib/server/hash";
-import { DuplicateError, InvalidError } from "$lib/server/errors";
-import validate from "$lib/client/FileValidator";
-import { spriteToPocketBaseCharacterId } from "$lib/misc";
+import { MY_BAD, BAD, OK, DENIED } from "#lib/server/misc.ts";
+import { type PostLevelType } from "#lib/parse.ts";
+import { PostLevelSchema } from "#lib/parse.ts";
+import { generateThumbnail } from "#lib/talk/create.ts";
+import { levels } from "#lib/clientPocketbase.ts";
+import type { Level, PrivateBaseUserV2 } from "#lib/types.ts";
+import { NewLevelWebhook } from "#lib/server/webhook.ts";
+import { getLevelDataHash, isLevelUniqueToUser } from "#lib/server/hash.ts";
+import { DuplicateError, InvalidError } from "#lib/server/errors.ts";
+import validate from "#lib/client/FileValidator.ts";
+import { spriteToPocketBaseCharacterId } from "#lib/misc.ts";
 
 export async function _createLevel(
     level: PostLevelType,

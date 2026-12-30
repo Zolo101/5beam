@@ -13,6 +13,7 @@ import {
 } from "./clientPocketbase";
 import * as pbf from "@nedpals/pbf";
 import { primitives } from "./parse";
+import type { Daily, ExpandedLevelpack, Level, Levelpack } from "./types";
 
 // TODO: Get better names & make sure only the (maybe) ones are optional
 const creatorFilter = (v: string) => pbf.eq("creator", v);
@@ -50,19 +51,20 @@ const relatedSchema = z.object({
 });
 
 export const getDaily = query(async () => {
-    const daily = await dailyies.getList(1, 1, {
+    const { items } = await dailyies.getList<Daily & { level: Level }>(1, 1, {
         filter: "featured = false",
         expand: "level,level.creator"
     });
 
-    return daily;
+    return items;
 });
 
 export const getWeeklyChallenge = query(async () => {
-    return await weeklies.getList(1, 1, {
+    const { items } = await weeklies.getList(1, 1, {
         sort: "-created",
         expand: "creator"
     });
+    return items;
 });
 
 /** API Routes ONLY ; weird 500 errors otherwise, probably a sveltekit bug */
@@ -76,12 +78,13 @@ export const getLevels = query(
         const filter = pbf.stringify(pbf.and.maybe(optionalFeaturedOnly(featured), modFilter(mod)));
         const sort = getSort(sortCode);
 
-        return await levels.getList(page, amount, {
+        const { items } = await levels.getList(page, amount, {
             expand: "creator",
             sort,
             filter,
             ...options
         });
+        return items;
     }
 );
 
@@ -92,12 +95,13 @@ export const getRandomLevels = query(
             pbf.and.maybe(optionalFeaturedOnly(featured), modFilter(mod), ignoreUnlisted)
         );
 
-        return await levels.getList(page, amount, {
+        const { items } = await levels.getList(page, amount, {
             expand: "creator",
             sort: "@random",
             filter,
             ...options
         });
+        return items;
     }
 );
 
@@ -108,12 +112,13 @@ export const getRandomLevelpacks = query(
             pbf.and.maybe(optionalFeaturedOnly(featured), modFilter(mod), ignoreUnlisted)
         );
 
-        return await levelpacks.getList(page, amount, {
+        const { items } = await levelpacks.getList(page, amount, {
             expand: "creator",
             sort: "@random",
             filter,
             ...options
         });
+        return items;
     }
 );
 
@@ -123,7 +128,9 @@ export const getLevelpackById = query(z.string(), async (id) => {
 
 // TODO: Merge with getLevelpackById
 export const getLevelpackByIdWithLevels = query(z.string(), async (id) => {
-    return await levelpacks.getOne(id, { expand: "creator,levels,levels.creator" });
+    return await levelpacks.getOne<ExpandedLevelpack>(id, {
+        expand: "creator,levels,levels.creator"
+    });
 });
 
 export const getLevelpacks = query(
@@ -132,12 +139,13 @@ export const getLevelpacks = query(
         const filter = pbf.stringify(pbf.and.maybe(optionalFeaturedOnly(featured), modFilter(mod)));
         const sort = getSort(sortCode);
 
-        return await levelpacks.getList(page, amount, {
+        const { items } = await levelpacks.getList(page, amount, {
             expand: "creator",
             sort,
             filter,
             ...options
         });
+        return items;
     }
 );
 
@@ -150,22 +158,24 @@ export const getRelatedLevels = query(relatedSchema, async ({ id, modded, diffic
         )
     );
 
-    return await levels.getList(1, 4, {
+    const { items } = await levels.getList(1, 4, {
         expand: "creator",
         sort: "@random",
         filter
     });
+    return items;
 });
 
 const trendingSchema = pageSchema.pick({ page: true, amount: true, mod: true, options: true });
 export const getTrendingLevels = query(trendingSchema, async ({ page, amount, mod, options }) => {
     const filter = pbf.stringify(pbf.and.maybe(modFilter(mod)));
 
-    return await trendingLevels.getList(page, amount, {
+    const { items } = await trendingLevels.getList(page, amount, {
         expand: "creator",
         filter,
         ...options
     });
+    return items;
 });
 
 export const getTrendingLevelpacks = query(
@@ -173,11 +183,12 @@ export const getTrendingLevelpacks = query(
     async ({ page, amount, mod, options }) => {
         const filter = pbf.stringify(pbf.and.maybe(modFilter(mod)));
 
-        return await trendingLevelpacks.getList(page, amount, {
+        const { items } = await trendingLevelpacks.getList(page, amount, {
             expand: "creator",
             filter,
             ...options
         });
+        return items;
     }
 );
 
@@ -197,12 +208,13 @@ export const getLevelSearch = query(
             )
         );
 
-        return await levels.getList(page, amount, {
+        const { items } = await levels.getList(page, amount, {
             expand: "creator",
             sort,
             filter,
             ...options
         });
+        return items;
     }
 );
 
@@ -214,12 +226,13 @@ export const getLevelpackSearch = query(
             pbf.and.maybe(optionalFeaturedOnly(featured), modFilter(mod), titleFilter(text))
         );
 
-        return await levelpacks.getList(page, amount, {
+        const { items } = await levelpacks.getList(page, amount, {
             expand: "creator",
             sort,
             filter,
             ...options
         });
+        return items;
     }
 );
 
@@ -235,12 +248,13 @@ export const getUserLevels = query(
             pbf.and.maybe(creatorFilter(id), optionalFeaturedOnly(featured), modFilter(mod))
         );
 
-        return await levels.getList(page, amount, {
+        const { items } = await levels.getList(page, amount, {
             expand: "creator",
             sort,
             filter,
             ...options
         });
+        return items;
     }
 );
 
@@ -252,12 +266,13 @@ export const getUserLevelpacks = query(
             pbf.and.maybe(creatorFilter(id), optionalFeaturedOnly(featured), modFilter(mod))
         );
 
-        return await levelpacks.getList(page, amount, {
+        const { items } = await levelpacks.getList(page, amount, {
             expand: "creator",
             sort,
             filter,
             ...options
         });
+        return items;
     }
 );
 
@@ -275,7 +290,7 @@ export const getUserLevelStars = query(
         // const modFilter = clientPb.filter(`modded = {:mod}`, { mod });
         const filter = pbf.stringify(creatorFilter(id));
 
-        const starred = await levelStars.getList(page, amount, {
+        const { items } = await levelStars.getList<{ item: Level }>(page, amount, {
             expand: "item,item.creator",
             sort,
             // filter: creatorFilter + featuredFilter + modFilter,
@@ -283,7 +298,7 @@ export const getUserLevelStars = query(
             ...options
         });
 
-        return starred.map((r) => r.item);
+        return items.map((r) => r.item);
     }
 );
 
@@ -300,7 +315,7 @@ export const getUserLevelpackStars = query(
         // const modFilter = clientPb.filter(`modded = {:mod}`, { mod });
         const filter = pbf.stringify(creatorFilter(id));
 
-        const starred = await levelpackStars.getList(page, amount, {
+        const { items } = await levelpackStars.getList<{ item: Levelpack }>(page, amount, {
             expand: "item,item.creator",
             sort,
             // filter: creatorFilter + featuredFilter + modFilter,
@@ -308,7 +323,7 @@ export const getUserLevelpackStars = query(
             ...options
         });
 
-        return starred.map((r) => r.item);
+        return items.map((r) => r.item);
     }
 );
 
@@ -317,12 +332,12 @@ export const getUserAllStarredItems = query(
     z.object({ id: z.string(), type: z.number(), options: z.record(z.any(), z.any()).optional() }),
     async ({ id, type, options }) => {
         const collection = type === 0 ? levelStars : levelpackStars;
-        const starred = await collection.getList(1, 9999, {
+        const { items } = await collection.getList(1, 9999, {
             filter: pbf.stringify(creatorFilter(id)),
             ...options
         });
 
-        return starred.map((r) => r.item);
+        return items.map((r) => r.item);
     }
 );
 

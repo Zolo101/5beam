@@ -1,10 +1,11 @@
-import { adminPb } from "$lib/server/adminPocketbase";
-import { isAdmin } from "$lib/misc";
-import { DENIED } from "$lib/server/misc";
-import type { PageServerLoad } from "./$types";
+import { adminPb } from "#lib/server/adminPocketbase.ts";
+import { isAdmin } from "#lib/misc.ts";
+import { DENIED } from "#lib/server/misc.ts";
+import type { Report } from "#lib/types.ts";
+import type { Actions, PageServerLoad } from "./$types";
 
 export const load = (async () => {
-    const reports = await adminPb.collection("5beam_reports").getFullList({
+    const reports = await adminPb.collection<Report>("5beam_reports").getFullList({
         sort: "-created",
         filter: "resolved = false"
     });
@@ -30,4 +31,4 @@ export const actions = {
         await adminPb.collection("5beam_levels").delete(kindId);
         await adminPb.collection("5beam_reports").update(reportId, { resolved: true });
     }
-};
+} satisfies Actions;

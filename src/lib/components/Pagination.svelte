@@ -1,5 +1,4 @@
 <script lang="ts">
-    import type { RemoteQueryFunction } from "@sveltejs/kit";
     import type { Component } from "svelte";
 
     type PaginationObject = {
@@ -10,7 +9,7 @@
         amount: number;
         mod: string;
         text?: string;
-        id?: string;
+        id: string;
         areaCode: number;
         characters: string[];
         options?: Record<string, unknown>;
@@ -18,7 +17,7 @@
 
     interface Props<T> {
         page?: number;
-        query: RemoteQueryFunction<PaginationObject, T[]>;
+        query: (params: PaginationObject) => Promise<T[]>;
         // Output variable to bind to
         // output: T[] | null;
         columns?: number;
@@ -129,12 +128,16 @@
     <div class="p-5 text-center text-6xl font-bold text-neutral-300 select-none">
         <button
             class="cursor-pointer transition-colors hover:text-neutral-500"
-            onclick={() => (page = Math.max(1, page - 1))}>{"⟵"}</button
+            onclick={() => (page = Math.max(1, page - 1))}
         >
+            {"⟵"}
+        </button>
         <span class="font-mono">{page}</span>
         <button
             class="cursor-pointer transition-colors hover:text-neutral-500"
-            onclick={() => (page += 1)}>{"⟶"}</button
+            onclick={() => (page += 1)}
         >
+            {"⟶"}
+        </button>
     </div>
 {/if}

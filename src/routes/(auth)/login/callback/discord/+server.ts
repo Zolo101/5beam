@@ -1,8 +1,8 @@
 import type { RequestHandler } from "@sveltejs/kit";
 import { redirect } from "@sveltejs/kit";
-import { createObjectSchema, parseFromUrlSearchParams } from "$lib/parse";
-import type { DiscordMeta, PocketbaseUser } from "$lib/types";
-import { redirectURL } from "$lib/misc";
+import { createObjectSchema, parseFromUrlSearchParams } from "#lib/parse.ts";
+import type { DiscordMeta, PocketbaseUser } from "#lib/types.ts";
+import { redirectURL } from "#lib/misc.ts";
 
 const schema = createObjectSchema("code", "state");
 export const GET: RequestHandler = async ({ url, cookies, locals }) => {

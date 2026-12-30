@@ -1,17 +1,17 @@
 import type { RequestHandler } from "@sveltejs/kit";
-import { isAdmin } from "$lib/misc";
-import { DENIED, MY_BAD, BAD, OK, NOT_FOUND } from "$lib/server/misc";
-import { ModifyLevelSchema, type ModifyLevelType } from "$lib/parse";
-import { getLevelById } from "$lib/get.remote";
-import type { PrivateBaseUserV2 } from "$lib/types";
+import { isAdmin } from "#lib/misc.ts";
+import { DENIED, MY_BAD, BAD, OK, NOT_FOUND } from "#lib/server/misc.ts";
+import { ModifyLevelSchema, type ModifyLevelType } from "#lib/parse.ts";
+import { getLevelById } from "#lib/get.remote.ts";
+import type { PrivateBaseUserV2 } from "#lib/types.ts";
 import {
     ChangeDescriptionWebhook,
     ChangeDifficultyWebhook,
     ChangeLevelWebhook,
     ChangeTitleWebhook
-} from "$lib/server/webhook";
-import { generateThumbnail, isLevelValid } from "$lib/talk/create";
-import { createObjectSchema, parseFromUrlSearchParams } from "$lib/parse";
+} from "#lib/server/webhook.ts";
+import { generateThumbnail, isLevelValid } from "#lib/talk/create.ts";
+import { createObjectSchema, parseFromUrlSearchParams } from "#lib/parse.ts";
 import type Pocketbase from "pocketbase";
 
 export async function _modifyLevel(

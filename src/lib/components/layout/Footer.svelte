@@ -7,9 +7,9 @@
     <div>
         <!-- <span>Site by</span> -->
         <!-- <span>By</span> -->
-        <a class="relative bottom-0.5 hover:underline" href="https://zelo.dev/" target="_blank"
-            ><ZeloLogoTransparent width="40" height="20" textFill="white" /></a
-        >
+        <a class="relative bottom-0.5 hover:underline" href="https://zelo.dev/" target="_blank">
+            <ZeloLogoTransparent width={40} height={20} textFill="white" />
+        </a>
         <span>•</span>
         <a class="hover:underline" href="/api"><FiveBStyle text="5beam API" /></a>
     </div>

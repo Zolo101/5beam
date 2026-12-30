@@ -1,7 +1,7 @@
 <script lang="ts">
-    import APIEndpoint from "$lib/components/api/APIEndpoint.svelte";
-    import Table from "$lib/components/layout/Table.svelte";
-    import APIReference from "$lib/components/api/APIReference.svelte";
+    import APIEndpoint from "#lib/components/api/APIEndpoint.svelte";
+    import Table from "#lib/components/layout/Table.svelte";
+    import APIReference from "#lib/components/api/APIReference.svelte";
     import type { PageData } from "./$types";
     const ParamType = {
         STRING: "STRING",
@@ -11,7 +11,7 @@
     };
 
     const { data }: { data: PageData } = $props();
-    const { level, levelpack, user } = $derived(data);
+    const { level, levelpack, exampleUser } = $derived(data);
 </script>
 
 <svelte:head>
@@ -139,7 +139,7 @@
     <!--    </div>-->
     <APIEndpoint endpoint={["Level"]} type="STRUCT" code={JSON.stringify(level, null, 2)} />
     <APIEndpoint endpoint={["Levelpack"]} type="STRUCT" code={JSON.stringify(levelpack, null, 2)} />
-    <APIEndpoint endpoint={["User"]} type="STRUCT" code={JSON.stringify(user, null, 2)} />
+    <APIEndpoint endpoint={["User"]} type="STRUCT" code={JSON.stringify(exampleUser, null, 2)} />
 
     <APIEndpoint endpoint={["api", "level"]} params={[["id", "Level ID", ParamType.INTEGER]]}>
         <p>Returns a <APIReference type={"STRUCT"} reference={"Level"} />.</p>

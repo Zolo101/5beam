@@ -1,14 +1,14 @@
 import type { RequestHandler } from "@sveltejs/kit";
-import { BAD, DENIED, MY_BAD, OK } from "$lib/server/misc";
-import { type PostLevelpackType } from "$lib/parse";
-import { PostLevelpackSchema } from "$lib/parse";
-import { generateThumbnail, isLevelpackValid } from "$lib/talk/create";
-import type { Levelpack, PrivateBaseUserV2 } from "$lib/types";
-import { levelpacks } from "$lib/clientPocketbase";
-import { NewLevelpackWebhook } from "$lib/server/webhook";
+import { BAD, DENIED, MY_BAD, OK } from "#lib/server/misc.ts";
+import { type PostLevelpackType } from "#lib/parse.ts";
+import { PostLevelpackSchema } from "#lib/parse.ts";
+import { generateThumbnail, isLevelpackValid } from "#lib/talk/create.ts";
+import type { Levelpack, PrivateBaseUserV2 } from "#lib/types.ts";
+import { levelpacks } from "#lib/clientPocketbase.ts";
+import { NewLevelpackWebhook } from "#lib/server/webhook.ts";
 import type PocketBase from "pocketbase";
-import validate from "$lib/client/FileValidator";
-import { spriteToPocketBaseCharacterId } from "$lib/misc";
+import validate from "#lib/client/FileValidator.ts";
+import { spriteToPocketBaseCharacterId } from "#lib/misc.ts";
 
 async function createLevelpack(
     levelpack: PostLevelpackType,

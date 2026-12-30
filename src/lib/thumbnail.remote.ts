@@ -1,7 +1,7 @@
 import { command, getRequestEvent } from "$app/server";
 import z from "zod";
-import { generateThumbnail } from "$lib/talk/create";
-import type { Level } from "$lib/types";
+import { generateThumbnail } from "#lib/talk/create.ts";
+import type { Level } from "#lib/types.ts";
 
 const schema = z.object({ id: z.string(), data: z.string(), x: z.number(), y: z.number() });
 export const editThumbnail = command(schema, async ({ id, data, x, y }) => {

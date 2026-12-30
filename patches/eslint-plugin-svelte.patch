@@ -1,0 +1,12 @@
+diff --git a/lib/utils/load-module.js b/lib/utils/load-module.js
+--- a/lib/utils/load-module.js
++++ b/lib/utils/load-module.js
+@@ -6,6 +6,8 @@ const cache4b = new Map();
+  * Load module
+  */
+ export function loadModule(context, name) {
++    if (name === 'typescript')
++        return Module.createRequire(import.meta.url)(name);
+     const key = context.sourceCode.ast;
+     let modules = cache.get(key);
+     if (!modules) {

@@ -1,5 +1,5 @@
-import { functionsApiURL } from "$lib/misc";
-import validate from "$lib/client/FileValidator";
+import { functionsApiURL } from "#lib/misc.ts";
+import validate from "#lib/client/FileValidator.ts";
 
 export function isLevelValid(level: string) {
     return validate(level).valid;

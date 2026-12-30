@@ -1,12 +1,12 @@
 <script lang="ts">
     import { fade, fly } from "svelte/transition";
     import Logo from "./Logo.svelte";
-    import type { PocketbaseUser } from "$lib/types";
+    import type { PocketbaseUser } from "#lib/types.ts";
     import { enhance } from "$app/forms";
     import { page } from "$app/state";
 
-    import DefaultPFP from "$lib/assets/icons/defaultPFP.svg?component";
-    import Dropdown from "$lib/assets/icons/dropdown.svg?component";
+    import DefaultPFP from "#lib/assets/icons/defaultPFP.svg?component";
+    import Dropdown from "#lib/assets/icons/dropdown.svg?component";
 
     let { user = $bindable() }: { user: PocketbaseUser | undefined } = $props();
     let { admin, loggedIn } = $derived(page.data);
@@ -26,7 +26,7 @@
             {#if loggedIn}
                 <a href="/upload">Upload</a>
             {:else}
-                <form use:enhance method="POST" action="/login">
+                <form {@attach enhance()} method="POST" action="/login">
                     <button type="submit" class="cursor-pointer">Upload</button>
                 </form>
             {/if}
@@ -110,12 +110,13 @@
                     {/if}
                 </div>
             {:else}
-                <form use:enhance method="POST" action="/login">
+                <form {@attach enhance()} method="POST" action="/login">
                     <button
                         type="submit"
                         class="w-30 px-4 py-1 text-neutral-100 transition-colors hover:bg-neutral-700"
-                        >Log In</button
                     >
+                        Log In
+                    </button>
                 </form>
             {/if}
         </div>
@@ -183,16 +184,20 @@
                 <a
                     href="/discover"
                     onclick={() => (mobileMenuOpen = false)}
-                    class="rounded-sm px-3 py-3 hover:bg-zinc-800">Discover</a
+                    class="rounded-sm px-3 py-3 hover:bg-zinc-800"
                 >
+                    Discover
+                </a>
                 {#if loggedIn}
                     <a
                         href="/upload"
                         onclick={() => (mobileMenuOpen = false)}
-                        class="rounded-sm px-3 py-3 hover:bg-zinc-800">Upload</a
+                        class="rounded-sm px-3 py-3 hover:bg-zinc-800"
                     >
+                        Upload
+                    </a>
                 {:else}
-                    <form use:enhance method="POST" action="/login" class="w-full">
+                    <form {@attach enhance()} method="POST" action="/login" class="w-full">
                         <button
                             type="submit"
                             onclick={() => (mobileMenuOpen = false)}
@@ -218,8 +223,10 @@
                     <a
                         href="/user"
                         onclick={() => (mobileMenuOpen = false)}
-                        class="rounded-sm px-3 py-3 hover:bg-zinc-800">Profile</a
+                        class="rounded-sm px-3 py-3 hover:bg-zinc-800"
                     >
+                        Profile
+                    </a>
                     {#if admin}
                         <a
                             href="/reports"
@@ -239,7 +246,7 @@
                         </button>
                     </form>
                 {:else}
-                    <form use:enhance method="POST" action="/login" class="w-full">
+                    <form {@attach enhance()} method="POST" action="/login" class="w-full">
                         <button
                             type="submit"
                             onclick={() => (mobileMenuOpen = false)}

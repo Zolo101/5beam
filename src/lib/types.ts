@@ -64,6 +64,7 @@ export const LevelpackSchema = z.object({
 
 export type Level = z.infer<typeof LevelSchema>;
 export type Levelpack = z.infer<typeof LevelpackSchema>;
+export type ExpandedLevelpack = Omit<Levelpack, "levels"> & { levels: Level[] };
 export type User = z.infer<typeof UserSchema>;
 
 export type Daily = {

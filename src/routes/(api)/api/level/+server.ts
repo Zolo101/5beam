@@ -1,7 +1,7 @@
 import type { RequestHandler } from "@sveltejs/kit";
-import { OK, NOT_FOUND, MY_BAD, BAD } from "$lib/server/misc";
-import { createObjectSchema, parseFromUrlSearchParams } from "$lib/parse";
-import { getLevelById } from "$lib/get.remote";
+import { OK, NOT_FOUND, MY_BAD, BAD } from "#lib/server/misc.ts";
+import { createObjectSchema, parseFromUrlSearchParams } from "#lib/parse.ts";
+import { getLevelById } from "#lib/get.remote.ts";
 import { ClientResponseError } from "pocketbase";
 
 // TODO: e instanceof ClientResponseError DOES NOT WORK!

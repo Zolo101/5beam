@@ -1,7 +1,7 @@
 <script lang="ts">
-    import FiveBysNominated from "$lib/assets/badges/5bys_2026_nominated.webp";
-    import FiveBysWinner from "$lib/assets/badges/5bys_2026_winner.webp";
-    import Featured from "$lib/assets/icons/Featured.svg?url";
+    import FiveBysNominated from "#lib/assets/badges/5bys_2026_nominated.webp";
+    import FiveBysWinner from "#lib/assets/badges/5bys_2026_winner.webp";
+    import Featured from "#lib/assets/icons/Featured.svg?url";
 
     const { badge }: { badge: string } = $props();
     const image = $derived(() => {

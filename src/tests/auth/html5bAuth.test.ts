@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getHtml5bClient, html5bAuthRedirects } from "$lib/server/html5bAuth";
+import { getHtml5bClient, html5bAuthRedirects } from "#lib/server/html5bAuth.ts";
 
 describe("HTML5b login return site", () => {
     it("recognizes the fork from its referrer", () => {

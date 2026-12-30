@@ -1,7 +1,7 @@
 import type { RequestHandler } from "@sveltejs/kit";
-import { MY_BAD, BAD } from "$lib/server/misc";
-import { createObjectSchema, parseFromUrlSearchParams } from "$lib/parse";
-import { _deleteLevel } from "$lib/server/delete";
+import { MY_BAD, BAD } from "#lib/server/misc.ts";
+import { createObjectSchema, parseFromUrlSearchParams } from "#lib/parse.ts";
+import { _deleteLevel } from "#lib/server/delete.ts";
 
 const urlSchema = createObjectSchema("id");
 

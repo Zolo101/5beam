@@ -1,5 +1,5 @@
-import { DENIED, MY_BAD, OK } from "$lib/server/misc";
-import { getUserById } from "$lib/get.remote";
+import { DENIED, MY_BAD, OK } from "#lib/server/misc.ts";
+import { getUserById } from "#lib/get.remote.ts";
 import type { RequestHandler } from "./$types";
 
 // This gives the public user not private

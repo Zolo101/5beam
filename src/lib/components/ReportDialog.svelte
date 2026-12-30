@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { reportKindById } from "$lib/create.remote";
+    import { reportKindById } from "#lib/create.remote.ts";
     import Button from "./Button.svelte";
     import Dialog from "./Dialog.svelte";
     import FiveBStyle from "./FiveBStyle.svelte";
@@ -23,10 +23,11 @@
                 <FiveBStyle text="Report {kind}" />
             </div>
             <form class="flex flex-col gap-3" {...reportKindById}>
-                <input type="hidden" name="reportKind" value={kind} />
+                <input {...reportKindById.fields.reportKind.as("hidden", kind)} />
                 <label for="reportReason" class="text-2xl font-bold">Reason</label>
                 <select
-                    name="reportReason"
+                    id="reportReason"
+                    {...reportKindById.fields.reportReason.as("select")}
                     class="mb-1 rounded-lg bg-black/30 p-2.5"
                     bind:value={selectedReason}
                 >
@@ -36,12 +37,11 @@
                 </select>
                 {#if selectedReason === "other"}
                     <textarea
-                        name="reportDesc"
+                        {...reportKindById.fields.reportDesc.as("text")}
                         class="rounded-lg bg-black/30 p-2.5"
                         rows="5"
                         cols="33"
-                        maxlength="1024"
-                    ></textarea>
+                        maxlength="1024"></textarea>
                 {/if}
                 <Button
                     text="Send"

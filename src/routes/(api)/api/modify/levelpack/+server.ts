@@ -1,18 +1,18 @@
 import type { RequestHandler } from "@sveltejs/kit";
-import { isAdmin } from "$lib/misc";
-import { DENIED, MY_BAD, BAD, OK, NOT_FOUND } from "$lib/server/misc";
-import { ModifyLevelpackSchema } from "$lib/parse";
-import { getLevelpackByIdWithLevels } from "$lib/get.remote";
+import { isAdmin } from "#lib/misc.ts";
+import { DENIED, MY_BAD, BAD, OK, NOT_FOUND } from "#lib/server/misc.ts";
+import { ModifyLevelpackSchema } from "#lib/parse.ts";
+import { getLevelpackByIdWithLevels } from "#lib/get.remote.ts";
 import {
     ChangeDescriptionWebhook,
     ChangeLevelpackDifficultyWebhook,
     ChangeLevelpackWebhook,
     ChangeTitleWebhook
-} from "$lib/server/webhook";
-import { createObjectSchema, parseFromUrlSearchParams } from "$lib/parse";
+} from "#lib/server/webhook.ts";
+import { createObjectSchema, parseFromUrlSearchParams } from "#lib/parse.ts";
 import { _createLevel } from "../../create/level/+server";
-import type { LevelChange, LevelpackDifficultyChange } from "$lib/types";
-import validate from "$lib/client/FileValidator";
+import type { LevelChange, LevelpackDifficultyChange } from "#lib/types.ts";
+import validate from "#lib/client/FileValidator.ts";
 import { _modifyLevel } from "../level/+server";
 import pLimit from "p-limit";
 

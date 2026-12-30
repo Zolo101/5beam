@@ -1,5 +1,5 @@
 import type { LayoutServerLoad } from "./$types";
-import { isAdmin, isLoggedIn } from "$lib/misc";
+import { isAdmin, isLoggedIn } from "#lib/misc.ts";
 
 export const load = (async ({ locals }) => {
     const user = locals?.user ?? undefined;

@@ -1,7 +1,7 @@
 <script lang="ts">
-    import LevelComponent from "$lib/components/browse/LevelComponent.svelte";
-    import Pagination from "$lib/components/Pagination.svelte";
-    import { getRandomLevels } from "$lib/get.remote";
+    import LevelComponent from "#lib/components/browse/LevelComponent.svelte";
+    import Pagination from "#lib/components/Pagination.svelte";
+    import { getRandomLevels } from "#lib/get.remote.ts";
     import type { PageData } from "./$types";
 
     interface Props {

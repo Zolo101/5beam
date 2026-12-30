@@ -1,23 +1,23 @@
 <script lang="ts">
     import type { PageData } from "./$types";
-    import Pagination from "$lib/components/Pagination.svelte";
-    import LevelComponent from "$lib/components/browse/LevelComponent.svelte";
-    import LevelpackComponent from "$lib/components/browse/LevelpackComponent.svelte";
-    import { getLevelpackSearch, getLevelSearch } from "$lib/get.remote";
+    import Pagination from "#lib/components/Pagination.svelte";
+    import LevelComponent from "#lib/components/browse/LevelComponent.svelte";
+    import LevelpackComponent from "#lib/components/browse/LevelpackComponent.svelte";
+    import { getLevelpackSearch, getLevelSearch } from "#lib/get.remote.ts";
 
-    import Boards from "$lib/assets/icons/Boards.svg?component";
-    import Lists from "$lib/assets/icons/Lists.svg?component";
-    import LevelListComponent from "$lib/components/browse/LevelListComponent.svelte";
+    import Boards from "#lib/assets/icons/Boards.svg?component";
+    import Lists from "#lib/assets/icons/Lists.svg?component";
+    import LevelListComponent from "#lib/components/browse/LevelListComponent.svelte";
 
-    import Book from "$lib/assets/characters/Book.svg?component";
-    import Bubble from "$lib/assets/characters/Bubble.svg?component";
-    import IceCube from "$lib/assets/characters/Ice Cube.svg?component";
-    import LegoBrick from "$lib/assets/characters/Lego Brick.svg?component";
-    import Match from "$lib/assets/characters/Match.svg?component";
-    import Pencil from "$lib/assets/characters/Pencil.svg?component";
-    import Ruby from "$lib/assets/characters/Ruby.svg?component";
-    import Tune from "$lib/assets/characters/Tune.svg?component";
-    import Waffle from "$lib/assets/characters/Waffle.svg?component";
+    import Book from "#lib/assets/characters/Book.svg?component";
+    import Bubble from "#lib/assets/characters/Bubble.svg?component";
+    import IceCube from "#lib/assets/characters/Ice Cube.svg?component";
+    import LegoBrick from "#lib/assets/characters/Lego Brick.svg?component";
+    import Match from "#lib/assets/characters/Match.svg?component";
+    import Pencil from "#lib/assets/characters/Pencil.svg?component";
+    import Ruby from "#lib/assets/characters/Ruby.svg?component";
+    import Tune from "#lib/assets/characters/Tune.svg?component";
+    import Waffle from "#lib/assets/characters/Waffle.svg?component";
 
     let { data }: { data: PageData } = $props();
 
@@ -142,12 +142,12 @@
                 placeholder="Search..."
                 bind:value={searchText}
             />
-            <button class="cursor-pointer" onclick={() => (boardType = 0)}
-                ><Boards width="64" class="lighten-hover" /></button
-            >
-            <button class="cursor-pointer" onclick={() => (boardType = 1)}
-                ><Lists width="64" class="lighten-hover" /></button
-            >
+            <button class="cursor-pointer" onclick={() => (boardType = 0)}>
+                <Boards width="64" class="lighten-hover" />
+            </button>
+            <button class="cursor-pointer" onclick={() => (boardType = 1)}>
+                <Lists width="64" class="lighten-hover" />
+            </button>
         </div>
         <section>
             <Pagination

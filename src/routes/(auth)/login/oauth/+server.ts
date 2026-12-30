@@ -1,6 +1,6 @@
 import { type RequestHandler } from "@sveltejs/kit";
-import { BAD } from "$lib/server/misc";
-import { createObjectSchema, parseFromUrlSearchParams } from "$lib/parse";
+import { BAD } from "#lib/server/misc.ts";
+import { createObjectSchema, parseFromUrlSearchParams } from "#lib/parse.ts";
 import { actions } from "../+page.server";
 
 const schema = createObjectSchema("redirectURI");

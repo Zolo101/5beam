@@ -7,7 +7,7 @@ import {
     getTrendingLevels,
     getUserAllStarredItems,
     getUserById
-} from "$lib/get.remote";
+} from "#lib/get.remote.ts";
 import type { PageServerLoad } from "./$types";
 
 // TODO: Revamp this whole function to use remote functions namely query.batch

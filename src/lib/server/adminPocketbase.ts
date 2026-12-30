@@ -1,4 +1,4 @@
-import { ADMIN_EMAIL_PB, ADMIN_PASSWORD_PB } from "$env/static/private";
+import { ADMIN_EMAIL_PB, ADMIN_PASSWORD_PB } from "$app/env/private";
 import Pocketbase from "pocketbase";
 
 /** Server-side only. Importing this into client-side code will cause an error. */

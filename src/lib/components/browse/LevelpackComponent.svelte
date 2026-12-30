@@ -1,11 +1,11 @@
 <script lang="ts">
-    import type { Levelpack } from "$lib/types";
-    import { getPlaysShortString } from "$lib/misc";
+    import type { Levelpack } from "#lib/types.ts";
+    import { getPlaysShortString } from "#lib/misc.ts";
     import Button from "../Button.svelte";
     import UserComponent from "../UserComponent.svelte";
-    import Levels from "$lib/assets/icons/Levels.svg?component";
-    import Plays from "$lib/assets/icons/Plays.svg?component";
-    import StarEnabled from "$lib/assets/icons/starEnabled.svg?component";
+    import Levels from "#lib/assets/icons/Levels.svg?component";
+    import Plays from "#lib/assets/icons/Plays.svg?component";
+    import StarEnabled from "#lib/assets/icons/starEnabled.svg?component";
 
     const { data, glow = false }: { data: Levelpack | null; glow?: boolean } = $props();
 </script>
@@ -30,7 +30,7 @@
                         width="128"
                         height="128"
                         class="rounded-xs"
-                        src="$lib/assets/box.png?w=128;256"
+                        src="#lib/assets/box.png?w=128;256"
                         sizes="128px"
                         alt="Placeholder Thumbnail"
                     />

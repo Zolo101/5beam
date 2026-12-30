@@ -1,16 +1,16 @@
 <script lang="ts">
-    import type { Level } from "$lib/types";
+    import type { Level } from "#lib/types.ts";
     import Difficulty from "../Difficulty.svelte";
-    import { getLevelThumbnailURL, getPlaysShortString } from "$lib/misc";
+    import { getLevelThumbnailURL, getPlaysShortString } from "#lib/misc.ts";
 
     import Button from "../Button.svelte";
     import FunctionButton from "../FunctionButton.svelte";
     import UserComponent from "../UserComponent.svelte";
     import { fade } from "svelte/transition";
-    import Featured from "$lib/assets/icons/Featured.svg?component";
-    import Plays from "$lib/assets/icons/Plays.svg?component";
+    import Featured from "#lib/assets/icons/Featured.svg?component";
+    import Plays from "#lib/assets/icons/Plays.svg?component";
     import Star from "../Star.svelte";
-    import { operateStar } from "$lib/stars.remote";
+    import { operateStar } from "#lib/stars.remote.ts";
 
     const { data = $bindable(), glow = false }: { data: Level | null; glow?: boolean } = $props();
 

@@ -1,9 +1,9 @@
 <script lang="ts">
     import type { PageData } from "./$types";
-    import type { Report } from "$lib/types";
-    import Button from "$lib/components/Button.svelte";
+    import type { Report } from "#lib/types.ts";
+    import Button from "#lib/components/Button.svelte";
     import { enhance } from "$app/forms";
-    import { formatDate_Day } from "$lib/misc";
+    import { formatDate_Day } from "#lib/misc.ts";
 
     let { data }: { data: PageData } = $props();
     let { reports, admin } = $derived(data);
@@ -25,7 +25,7 @@
         </div>
         <Button href={`/${kind}/${reportedId}`} text="GOTO" bg="#4bdddd" newWindow />
         <p>{description}</p>
-        <form method="POST" use:enhance class="flex justify-center gap-2">
+        <form method="POST" {@attach enhance()} class="flex justify-center gap-2">
             <input type="hidden" name="reportId" value={report.id} />
             <input type="hidden" name="kindId" value={reportedId} />
             <Button
@@ -33,7 +33,7 @@
                 event="resolve-report"
                 bg="#4bff5d"
                 onclick={() => disableReport(report)}
-                formAction="?/resolve"
+                formaction="?/resolve"
             />
             {#if report.kind === "level"}
                 <Button
@@ -41,7 +41,7 @@
                     event="delete-report"
                     bg="#ff5555"
                     onclick={() => disableReport(report)}
-                    formAction="?/delete"
+                    formaction="?/delete"
                 />
             {/if}
         </form>
